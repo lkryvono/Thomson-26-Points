@@ -1,0 +1,53 @@
+module
+meta import T26Reader
+public import T26.Twin.Diagnose
+public import T26.ExtractBad
+public import T26.Twin.Output
+public import T26.Twin.Layout
+
+public import T26.Twin.Entry
+@[expose] public section
+open T26.Search
+set_option Elab.async false
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 8192
+namespace T26.Twin.Search.Packed
+noncomputable section
+
+theorem protectedLanes {v w : Nat} (h : Nat.land v (Words.guard w) = 0) : Small w v := by
+  apply smallFrom
+  intro i hi
+  have g : bit (Words.guard w) i 31 = true := by
+    rw [←laneBit _ _ (by decide),topLane hi]
+    decide
+  apply Bool.eq_false_iff.mpr
+  intro b
+  have k := (andBit v (Words.guard w) i 31).mpr ⟨b,g⟩
+  have e : v &&& Words.guard w = 0 := h
+  rw [e,bit,Nat.zero_testBit] at k
+  contradiction
+
+theorem smaller {x y w : Nat} (q : Small w (Nat.lor x y)) : Small w x ∧ Small w y := by
+  have e : ∀ i, i<w → ¬(bit x i 31 = true ∨ bit y i 31 = true) :=
+    fun i hi k => Bool.eq_false_iff.mp (smallBit q hi) ((orBit x y i 31).mpr k)
+  exact ⟨smallFrom (fun i h => Bool.eq_false_iff.mpr (fun k => e i h (.inl k))),
+    smallFrom (fun i h => Bool.eq_false_iff.mpr (fun k => e i h (.inr k)))⟩
+
+theorem leftZero {u v : Nat} (h : Nat.lor u v = 0) : u=0 := (Nat.or_eq_zero_iff.mp h).1
+theorem rightZero {u v : Nat} (h : Nat.lor u v = 0) : v=0 := (Nat.or_eq_zero_iff.mp h).2
+
+theorem xorMatch {x y : Nat} (h : Nat.xor x y = 0) : x=y := xorOK h
+variable (t : Tables26) (s : State26) (w b x l c : Nat) (p : Move26)
+theorem baseLow (ok : (tw_branch26 t s (args w b x l c) p).bad=0) : Small w (tw_leftEnd26 t s (args w b x l c) p) ∧ Small w b ∧ Small w l := by
+  rewrite [tw_endRestore]
+  rw [tw_smoothEq] at ok
+  have raw : Nat.land ((((((tw_endPlain t s (args w b x l c) p ||| b) ||| Words.chosen w x) |||
+      Words.hole w c) ||| l) ||| x) ||| ((c >>> 6) &&& (ones26 w*3))) (Words.guard w) = 0 := by
+    extract26 ok "LLLLLLLLRR"
+  have k := protectedLanes (w:=w) raw
+  have pl := smaller (smaller (smaller k).1).1
+  have ab := smaller (smaller (smaller pl.1).1).1
+  exact ⟨ab.1,ab.2,pl.2⟩
+
+end
+end T26.Twin.Search.Packed

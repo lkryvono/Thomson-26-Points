@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Showcase",
+  "solution_module": "Showcase_WithProofs",
+  "theorem_names": [
+    "Thomson26Points.thomson_26_points"
+  ],
+  "definition_names": [
+    "Thomson26Points.Point",
+    "Thomson26Points.IsConfiguration",
+    "Thomson26Points.E",
+    "Thomson26Points.Congruent",
+    "Thomson26Points.IsUniqueMinimizer",
+    "Thomson26Points.direction",
+    "Thomson26Points.X",
+    "Thomson26Points.halfTurn",
+    "Thomson26Points.IsEquilibrium",
+    "Thomson26Points.t₀",
+    "Thomson26Points.IsReferencePoint"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

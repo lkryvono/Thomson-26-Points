@@ -1,0 +1,50 @@
+module
+public import T26.R6.OuterBound
+@[expose] public section
+open T26 T26.Rims T26.Rims.Outer T26.Face T26.Two
+namespace Outer26P0
+noncomputable section
+set_option Elab.async false
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+def tab : Outer.Table where
+  h := [8454530420, 5573229772, 3245517355, 1629630987, 681338009, 224130148, 52076447, 6483799, 0, 0, 0, 71589, 180156, 112150, 0, 0, 44888, 35031, 0, 0, 23545, 28129, 11645, 0, 0, 892, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+  raw := [11727669524191069823305206726656, 0, -10800399771525598845481045196800, 0, 7778422012295638182367793774592, 0, -5822393576954761996042145628160, 0, 15200836104389326634459468922880, 0, -58142581795085187058493678419968, 0, 170890350134642694924009857875968, 0, -375930088650989358637006914060288, 0, 635272506445649552340925399695360, 0, -845891307895747860460037839257600, 0, 907607143374313520527690935828480, 0, -800163231378792260118936532549632, 0, 589310900705899600447770472742912, 0, -367423084781232526731053419724800, 0, 195838347999918356384388533452800, 0, -89831512877158722008448038338560, 0, 35631343132532465727115383275520, 0, -12280494244560821163405355253760, 0, 3702768362831659779720059289600, 0, -985558646358774210575204352000, 0, 233522895579213688934435389440, 0, -49340207335254091348448378880, 0, 9195927455292509908893696000, 0, -1475595947221044404473036800, 0, 197027310520747181054361600, 0, -21018831202543459387834368, 0, 1705302125693305938247680, 0, -98247859093441494384640, 0, 3571510183881482895360, 0, -61577761791060049920]
+  inputs := ⟨221353046,431916313,400754702,438854696,408199467,22,1143564592,1953224734⟩
+  cuts := ⟨[1286611140608, 1322480828416, 1340415672320, 1358350516224, 1430089891840, 1573568643072, 1645308018688, 1717047394304, 1860526145536, 2004004896768, 2075744272384, 2147483648000],[1071393013760, 1080360435712, 1084844146688, 1087086002176, 1088206929920, 1089327857664, 1107262701568, 1143132389376, 1286611140608, 1573568643072, 2147483648000],[1035523325952, 1036644253696, 1037765181440, 1040007036928, 1044490747904, 1053458169856, 1071393013760, 1143132389376, 1286611140608, 1573568643072, 2147483648000],[1035523325952, 1036644253696, 1037765181440, 1040007036928, 1044490747904, 1053458169856, 1071393013760, 1143132389376, 1286611140608, 1573568643072, 2147483648000]⟩
+theorem cert : verify tab.h tab.raw = true := by decide +kernel
+theorem admissible : tab.correct = true := by decide +kernel
+theorem bill : 26 * (26 * tab.h.getD 0 0 - tab.total 35) - 2*2651333270000 = -103957545118 := by decide +kernel
+def starts : ℤ := 999653638144
+def test (a b : ℤ) (l : List ℤ) :=
+  (last starts l == 2*den) && Kron.test (diff tab.raw a b) 3328 den starts l
+theorem paid {a b : ℤ} {l : List ℤ}
+    (pass : test a b l = true) {r : ℝ} (lo : 0.931 ≤ r) (hi : r ≤ 2) :
+    ((a:ℝ) - b*r^2)/(100*P16.S) ≤ tab.p.rem r := by
+  simp only [test,Bool.and_eq_true,beq_iff_eq] at pass
+  have h := Kron.test_ok (d:=den) (by decide) pass.2 (x:=r)
+    (by norm_num [starts,den];linarith) (by rw [pass.1];norm_num [den];linarith)
+  simp only [diff,ev_cons,ev_add,ev_smul,ev_nil,tab.phi cert] at h
+  norm_num [Outer.K,P16.S] at h
+  have rp : 0 < r := by linarith
+  rw [Price.rem,le_sub_iff_add_le,← one_div,le_div_iff₀ rp]
+  norm_num [P16.S]
+  linarith
+theorem guard0 : test 0 0 tab.cuts.zero = true := by decide +kernel
+theorem bound0 {r : ℝ} (lo : 0.931 ≤ r) (hi : r ≤ 2) :
+    ((0:ℝ) - 0*r^2)/(100*P16.S) ≤ tab.p.rem r :=
+  by simpa only [Int.cast_zero,Int.cast_ofNat] using paid guard0 lo hi
+theorem guard1 : test 25676953336 22135304600 tab.cuts.short = true := by decide +kernel
+theorem bound1 {r : ℝ} (lo : 0.931 ≤ r) (hi : r ≤ 2) :
+    ((25676953336:ℝ) - 22135304600*r^2)/(100*P16.S) ≤ tab.p.rem r :=
+  by simpa only [Int.cast_zero,Int.cast_ofNat] using paid guard1 lo hi
+theorem guard2 : test 43191631300 40075470200 tab.cuts.first = true := by decide +kernel
+theorem bound2 {r : ℝ} (lo : 0.931 ≤ r) (hi : r ≤ 2) :
+    ((43191631300:ℝ) - 40075470200*r^2)/(100*P16.S) ≤ tab.p.rem r :=
+  by simpa only [Int.cast_zero,Int.cast_ofNat] using paid guard2 lo hi
+theorem guard3 : test 43885469600 40819946700 tab.cuts.second = true := by decide +kernel
+theorem bound3 {r : ℝ} (lo : 0.931 ≤ r) (hi : r ≤ 2) :
+    ((43885469600:ℝ) - 40819946700*r^2)/(100*P16.S) ≤ tab.p.rem r :=
+  by simpa only [Int.cast_zero,Int.cast_ofNat] using paid guard3 lo hi
+end
+end Outer26P0

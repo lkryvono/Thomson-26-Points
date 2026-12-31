@@ -1,0 +1,107 @@
+module
+public import T26.Certificates.Gauge.Gauge26Z0
+public import T26.Certificates.Gauge.Gauge26Z1
+public import T26.Certificates.Gauge.Gauge26Z2
+public import T26.Certificates.Gauge.Gauge26Z3
+public import T26.Certificates.Gauge.Gauge26Z4
+public import T26.Certificates.Gauge.Gauge26Z5
+public import T26.Certificates.Gauge.Gauge26Z6
+public import T26.Certificates.Gauge.Gauge26Z7
+public import T26.Certificates.Gauge.Gauge26Z8
+public import T26.Certificates.Gauge.Gauge26Z9
+public import T26.Certificates.Gauge.Gauge26Z10
+public import T26.Certificates.Gauge.Gauge26Z11
+public import T26.Certificates.Gauge.Gauge26Z12
+public import T26.Certificates.Gauge.Gauge26Z13
+public import T26.Certificates.Gauge.Gauge26Z14
+public import T26.Certificates.Gauge.Gauge26Z15
+public import T26.Certificates.Gauge.Gauge26Z16
+public import T26.Certificates.Gauge.Gauge26Z17
+public import T26.Certificates.Gauge.Gauge26Z18
+public import T26.Certificates.Gauge.Gauge26Z19
+public import T26.Certificates.Gauge.Gauge26Z20
+public import T26.Certificates.Gauge.Gauge26Z21
+public import T26.Certificates.Gauge.Gauge26Z22
+public import T26.Certificates.Gauge.Gauge26Z23
+public import T26.Certificates.Gauge.Gauge26Z24
+public import T26.Certificates.Gauge.Gauge26Z25
+public import T26.Certificates.Gauge.Gauge26Z26
+public import T26.Certificates.Gauge.Gauge26Z27
+public import T26.Certificates.Gauge.Gauge26Z28
+public import T26.Certificates.Gauge.Gauge26Z29
+public import T26.Certificates.Gauge.Gauge26Z30
+public import T26.Certificates.Gauge.Gauge26Z31
+public import T26.Certificates.Gauge.Gauge26Z32
+public import T26.Certificates.Gauge.Gauge26Z33
+public import T26.Certificates.Gauge.Gauge26Z34
+public import T26.Certificates.Gauge.Gauge26Z35
+public import T26.Certificates.Gauge.Gauge26Z36
+public import T26.Certificates.Gauge.Gauge26Z37
+public import T26.Certificates.Gauge.Gauge26Z38
+public import T26.Certificates.Gauge.Gauge26Z39
+public import T26.Certificates.Gauge.Gauge26Z40
+public import T26.Certificates.Gauge.Gauge26Z41
+public import T26.Certificates.Gauge.Gauge26Z42
+public import T26.Certificates.Gauge.Gauge26Z43
+public import T26.Certificates.Gauge.Gauge26Z44
+public import T26.Certificates.Gauge.Gauge26Z45
+public import T26.Certificates.Gauge.Gauge26Z46
+public import T26.Certificates.Gauge.Gauge26Z47
+public import T26.Certificates.Gauge.Gauge26Z48
+public import T26.Certificates.Gauge.Gauge26Z49
+@[expose] public section
+open T26.Gauge
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+theorem gauge26All (z : ℕ) (hz : z < 50) : sheet z = true := by
+  rcases (show z=0 ∨ z=1 ∨ z=2 ∨ z=3 ∨ z=4 ∨ z=5 ∨ z=6 ∨ z=7 ∨ z=8 ∨ z=9 ∨ z=10 ∨ z=11 ∨ z=12 ∨ z=13 ∨ z=14 ∨ z=15 ∨ z=16 ∨ z=17 ∨ z=18 ∨ z=19 ∨ z=20 ∨ z=21 ∨ z=22 ∨ z=23 ∨ z=24 ∨ z=25 ∨ z=26 ∨ z=27 ∨ z=28 ∨ z=29 ∨ z=30 ∨ z=31 ∨ z=32 ∨ z=33 ∨ z=34 ∨ z=35 ∨ z=36 ∨ z=37 ∨ z=38 ∨ z=39 ∨ z=40 ∨ z=41 ∨ z=42 ∨ z=43 ∨ z=44 ∨ z=45 ∨ z=46 ∨ z=47 ∨ z=48 ∨ z=49 by omega) with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  · exact Gauge26Z0
+  · exact Gauge26Z1
+  · exact Gauge26Z2
+  · exact Gauge26Z3
+  · exact Gauge26Z4
+  · exact Gauge26Z5
+  · exact Gauge26Z6
+  · exact Gauge26Z7
+  · exact Gauge26Z8
+  · exact Gauge26Z9
+  · exact Gauge26Z10
+  · exact Gauge26Z11
+  · exact Gauge26Z12
+  · exact Gauge26Z13
+  · exact Gauge26Z14
+  · exact Gauge26Z15
+  · exact Gauge26Z16
+  · exact Gauge26Z17
+  · exact Gauge26Z18
+  · exact Gauge26Z19
+  · exact Gauge26Z20
+  · exact Gauge26Z21
+  · exact Gauge26Z22
+  · exact Gauge26Z23
+  · exact Gauge26Z24
+  · exact Gauge26Z25
+  · exact Gauge26Z26
+  · exact Gauge26Z27
+  · exact Gauge26Z28
+  · exact Gauge26Z29
+  · exact Gauge26Z30
+  · exact Gauge26Z31
+  · exact Gauge26Z32
+  · exact Gauge26Z33
+  · exact Gauge26Z34
+  · exact Gauge26Z35
+  · exact Gauge26Z36
+  · exact Gauge26Z37
+  · exact Gauge26Z38
+  · exact Gauge26Z39
+  · exact Gauge26Z40
+  · exact Gauge26Z41
+  · exact Gauge26Z42
+  · exact Gauge26Z43
+  · exact Gauge26Z44
+  · exact Gauge26Z45
+  · exact Gauge26Z46
+  · exact Gauge26Z47
+  · exact Gauge26Z48
+  · exact Gauge26Z49
