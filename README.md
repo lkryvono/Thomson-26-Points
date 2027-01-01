@@ -223,8 +223,10 @@ Mathlib, in about 145 hours of CPU time. `LEAN_NUM_THREADS` is the number of thr
 so at most that many modules are compiled at a time. Some modules, for example `T26.Sectors260`,
 need 12 GB of memory, and the last modules of the proof map about 23 GB of compiled files.
 
-State of the checks: all modules of the proof were compiled with Lean 4.33.1 in the working tree of this
-project, and `Showcase_WithProofs.lean` was compiled against them. The files of this folder were made from
-that tree by programs that revise the names of the modules and the comments. A clean build of this folder
-with `lake build`, which repeats all checks on the files of this folder, is running. Its date and its CPU time
-will be given here.
+State of the checks: a clean build of this folder with `lake build` and Lean 4.33.1 ended on
+1 January 2027 without an error. It compiled all 68,704 modules and the two showcase files; the running
+times of the Lean processes add up to 250 hours on a machine that was busy with other work. After the build
+Lake confirmed from the digests of all files that everything is up to date, the statement in `Showcase.lean`
+was proved once more from the compiled proof, with the three axioms `propext`, `Classical.choice` and
+`Quot.sound` and no others, and the declarations of 723 modules, among them 198 boxes drawn at random after
+the end of the build, were checked a second time by the kernel.
